@@ -1,0 +1,29 @@
+{
+  "GaesteDialog.tsx": {
+    "gast_firstname": "z. B. Anna",
+    "gast_lastname": "z. B. Müller",
+    "email": "z. B. anna@beispiel.de",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 12a",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "land": "z. B. Deutschland",
+    "bemerkungen": "Wünsche oder Hinweise zum Gast"
+  },
+  "ZimmerDialog.tsx": {
+    "zimmernummer": "z. B. 204",
+    "etage": "z. B. 2",
+    "max_personen": "z. B. 2",
+    "preis_nacht": "z. B. 89,00",
+    "beschreibung": "Was zeichnet das Zimmer aus?"
+  },
+  "ReservierungenDialog.tsx": {
+    "gast": "Welcher Gast?",
+    "zimmer": "Welches Zimmer?",
+    "anreise": "Wann reist der Gast an?",
+    "abreise": "Wann reist der Gast ab?",
+    "anzahl_erwachsene": "z. B. 2",
+    "anzahl_kinder": "z. B. 0",
+    "anmerkungen": "Besondere Wünsche oder Hinweise"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "pages": {
+    "en": {
+      "+{0} weitere frei": "+{0} more available",
+      "Abreise": "Departure",
+      "Abreisen heute": "Departures today",
+      "Anreise": "Arrival",
+      "Anreisen heute": "Arrivals today",
+      "Auschecken": "Check out",
+      "Belegung": "Occupancy",
+      "Bestätigen": "Confirm",
+      "Buchen": "Book",
+      "Einchecken": "Check in",
+      "Freie Zimmer im Zeitraum": "Available rooms in period",
+      "Heute an der Rezeption": "At the front desk today",
+      "Heute keine Anreisen oder Abreisen.": "No arrivals or departures today.",
+      "Heute keine Bewegung — {0} wartet auf Bestätigung.": "No movement today — {0} awaiting confirmation.",
+      "Heute: {0} — {1} Anreise, {2} Abreise.": "Today: {0} — {1} arrivals, {2} departures.",
+      "Kein Zimmer frei in diesem Zeitraum.": "No rooms available in this period.",
+      "Ohne Gast": "No guest",
+      "Reservierung anlegen": "Create reservation",
+      "hätte schon abreisen sollen — Abreise war": "should have checked out already — departure was",
+      "Öffnen": "Open"
+    }
+  },
+  "v": 1
+}

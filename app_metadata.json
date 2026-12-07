@@ -1,0 +1,724 @@
+{
+  "appgroup_id": "6b16bd68564672d490447515",
+  "appgroup_name": "Hotelreservierung",
+  "apps": {
+    "gaeste": {
+      "app_id": "6b16bd4a8ecdf33fb551b89d",
+      "name": "Gäste",
+      "main": false,
+      "controls": {
+        "gast_firstname": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/gast_firstname",
+          "identifier": "gast_firstname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "gast_lastname": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/gast_lastname",
+          "identifier": "gast_lastname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "email": {
+          "kind": "emailcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/email",
+          "identifier": "email",
+          "label": "E-Mail",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "telefon": {
+          "kind": "telcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/telefon",
+          "identifier": "telefon",
+          "label": "Telefon",
+          "type": "string",
+          "subtype": "tel",
+          "fulltype": "string/tel",
+          "description": "A valid telephone number (or `null`/`None`). Might include country prefix and should include area code.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "strasse": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/strasse",
+          "identifier": "strasse",
+          "label": "Straße",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "hausnummer": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/hausnummer",
+          "identifier": "hausnummer",
+          "label": "Hausnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "plz": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/plz",
+          "identifier": "plz",
+          "label": "Postleitzahl",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "ort": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/ort",
+          "identifier": "ort",
+          "label": "Ort",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "land": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/land",
+          "identifier": "land",
+          "label": "Land",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "bemerkungen": {
+          "kind": "textareacontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/controls/bemerkungen",
+          "identifier": "bemerkungen",
+          "label": "Bemerkungen",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "zimmer": {
+      "app_id": "6b16bd4e79a32af320e7c841",
+      "name": "Zimmer",
+      "main": false,
+      "controls": {
+        "zimmernummer": {
+          "kind": "textcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/zimmernummer",
+          "identifier": "zimmernummer",
+          "label": "Zimmernummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "kategorie": {
+          "kind": "lookupselectcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/kategorie",
+          "identifier": "kategorie",
+          "label": "Zimmerkategorie",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "einzelzimmer": "Einzelzimmer",
+            "doppelzimmer": "Doppelzimmer",
+            "familienzimmer": "Familienzimmer",
+            "suite": "Suite"
+          },
+          "lookup_items": {
+            "einzelzimmer": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Einzelzimmer",
+              "translations": null
+            },
+            "doppelzimmer": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Doppelzimmer",
+              "translations": null
+            },
+            "familienzimmer": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Familienzimmer",
+              "translations": null
+            },
+            "suite": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Suite",
+              "translations": null
+            }
+          }
+        },
+        "etage": {
+          "kind": "numbercontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/etage",
+          "identifier": "etage",
+          "label": "Etage",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "precision": null
+        },
+        "max_personen": {
+          "kind": "numbercontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/max_personen",
+          "identifier": "max_personen",
+          "label": "Maximale Personenzahl",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "precision": null
+        },
+        "preis_nacht": {
+          "kind": "numbercontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/preis_nacht",
+          "identifier": "preis_nacht",
+          "label": "Preis pro Nacht in Euro",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "precision": null
+        },
+        "ausstattung": {
+          "kind": "multiplecheckboxlookupcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/ausstattung",
+          "identifier": "ausstattung",
+          "label": "Ausstattung",
+          "type": "multiplelookup",
+          "subtype": "checkbox",
+          "fulltype": "multiplelookup/checkbox",
+          "description": "Arbitrary number of selected options out of multiple available ones.\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be a list of keys from this `lookup_data` attribute.\n\nDisplayed as multiple checkbox fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "balkon": "Balkon",
+            "wlan": "WLAN",
+            "klimaanlage": "Klimaanlage",
+            "minibar": "Minibar",
+            "badewanne": "Badewanne",
+            "meerblick": "Meerblick"
+          },
+          "lookup_items": {
+            "balkon": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Balkon",
+              "translations": null
+            },
+            "wlan": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "WLAN",
+              "translations": null
+            },
+            "klimaanlage": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Klimaanlage",
+              "translations": null
+            },
+            "minibar": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Minibar",
+              "translations": null
+            },
+            "badewanne": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Badewanne",
+              "translations": null
+            },
+            "meerblick": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Meerblick",
+              "translations": null
+            }
+          }
+        },
+        "beschreibung": {
+          "kind": "textareacontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/controls/beschreibung",
+          "identifier": "beschreibung",
+          "label": "Beschreibung",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    },
+    "reservierungen": {
+      "app_id": "6b16bd51d836c796ed7288fe",
+      "name": "Reservierungen",
+      "main": false,
+      "controls": {
+        "gast": {
+          "kind": "applookupselectcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/gast",
+          "identifier": "gast",
+          "label": "Gast",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Gäste' with the id `6b16bd4a8ecdf33fb551b89d` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b16bd4a8ecdf33fb551b89d/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://test.living-apps.de/rest/v1/apps/6b16bd4a8ecdf33fb551b89d",
+          "on_delete": null
+        },
+        "zimmer": {
+          "kind": "applookupselectcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/zimmer",
+          "identifier": "zimmer",
+          "label": "Zimmer",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Zimmer' with the id `6b16bd4e79a32af320e7c841` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b16bd4e79a32af320e7c841/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://test.living-apps.de/rest/v1/apps/6b16bd4e79a32af320e7c841",
+          "on_delete": null
+        },
+        "anreise": {
+          "kind": "datecontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/anreise",
+          "identifier": "anreise",
+          "label": "Anreisedatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "abreise": {
+          "kind": "datecontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/abreise",
+          "identifier": "abreise",
+          "label": "Abreisedatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day (or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` (or `null`/`None`).\n\nFor example: `2000-02-29`.\n\nFor `POST`/`PUT`/`PATCH` requests the REST API uses a liberal parsing approach so that strings like `2026`, `February 29, 2000 12:34 MEST`, `letztes Jahr` etc. will be accepted as value date values. However this runs the risk of parsing ambiguous values incorrectly. To ensure reliable parsing it is best to use the canonical format specified above.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "anzahl_erwachsene": {
+          "kind": "numbercontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/anzahl_erwachsene",
+          "identifier": "anzahl_erwachsene",
+          "label": "Anzahl Erwachsene",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "precision": null
+        },
+        "anzahl_kinder": {
+          "kind": "numbercontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/anzahl_kinder",
+          "identifier": "anzahl_kinder",
+          "label": "Anzahl Kinder",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "precision": null
+        },
+        "zusatzleistungen": {
+          "kind": "multiplecheckboxlookupcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/zusatzleistungen",
+          "identifier": "zusatzleistungen",
+          "label": "Zusatzleistungen",
+          "type": "multiplelookup",
+          "subtype": "checkbox",
+          "fulltype": "multiplelookup/checkbox",
+          "description": "Arbitrary number of selected options out of multiple available ones.\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be a list of keys from this `lookup_data` attribute.\n\nDisplayed as multiple checkbox fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "fruehstueck": "Frühstück",
+            "halbpension": "Halbpension",
+            "parkplatz": "Parkplatz",
+            "haustier": "Haustier",
+            "flughafentransfer": "Flughafentransfer",
+            "spa_zugang": "Spa-Zugang"
+          },
+          "lookup_items": {
+            "fruehstueck": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Frühstück",
+              "translations": null
+            },
+            "halbpension": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Halbpension",
+              "translations": null
+            },
+            "parkplatz": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Parkplatz",
+              "translations": null
+            },
+            "haustier": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Haustier",
+              "translations": null
+            },
+            "flughafentransfer": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Flughafentransfer",
+              "translations": null
+            },
+            "spa_zugang": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Spa-Zugang",
+              "translations": null
+            }
+          }
+        },
+        "status": {
+          "kind": "lookupradiocontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/status",
+          "identifier": "status",
+          "label": "Status",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "angefragt": "Angefragt",
+            "bestaetigt": "Bestätigt",
+            "eingecheckt": "Eingecheckt",
+            "ausgecheckt": "Ausgecheckt",
+            "storniert": "Storniert"
+          },
+          "lookup_items": {
+            "angefragt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Angefragt",
+              "translations": null
+            },
+            "bestaetigt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Bestätigt",
+              "translations": null
+            },
+            "eingecheckt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Eingecheckt",
+              "translations": null
+            },
+            "ausgecheckt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ausgecheckt",
+              "translations": null
+            },
+            "storniert": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Storniert",
+              "translations": null
+            }
+          }
+        },
+        "zahlungsart": {
+          "kind": "lookupselectcontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/zahlungsart",
+          "identifier": "zahlungsart",
+          "label": "Zahlungsart",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "bar": "Bar",
+            "kreditkarte": "Kreditkarte",
+            "ec_karte": "EC-Karte",
+            "ueberweisung": "Überweisung"
+          },
+          "lookup_items": {
+            "bar": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Bar",
+              "translations": null
+            },
+            "kreditkarte": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Kreditkarte",
+              "translations": null
+            },
+            "ec_karte": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "EC-Karte",
+              "translations": null
+            },
+            "ueberweisung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Überweisung",
+              "translations": null
+            }
+          }
+        },
+        "anmerkungen": {
+          "kind": "textareacontrol",
+          "url": "https://test.living-apps.de/rest/v1/apps/6b16bd51d836c796ed7288fe/controls/anmerkungen",
+          "identifier": "anmerkungen",
+          "label": "Anmerkungen",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Gäste",
+      "Zimmer",
+      "Reservierungen"
+    ]
+  }
+}

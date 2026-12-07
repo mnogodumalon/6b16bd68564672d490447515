@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du bekommst eine Hotelverwaltung: Gäste und Zimmer werden gepflegt, Reservierungen verbinden einen Gast mit einem Zimmer für einen Zeitraum, mit Personenzahl, Zusatzleistungen und Zahlungsart. Eine Reservierung durchläuft die Stationen Angefragt, Bestätigt, Eingecheckt, Ausgecheckt oder Storniert. Das Personal legt Reservierungen in einem geführten Ablauf an, der freie Zimmer prüft und Doppelbuchungen verhindert. Die Übersicht zeigt heutige Anreisen, Abreisen und offene Anfragen.",
+    "outside_users": [],
+    "roles": [
+      "Rezeption",
+      "Hotelleitung"
+    ],
+    "main_tasks": [
+      "Reservierung anlegen",
+      "Gast einchecken",
+      "Gast auschecken oder Reservierung stornieren",
+      "Zimmer und Gäste pflegen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Rezeption",
+        "role": "standard",
+        "apps": [
+          "gaeste",
+          "zimmer",
+          "reservierungen"
+        ]
+      },
+      {
+        "persona": "Hotelleitung",
+        "role": "administrator",
+        "apps": [
+          "gaeste",
+          "zimmer",
+          "reservierungen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "reservierung-anlegen",
+      "label": {
+        "de": "Reservierung anlegen",
+        "en": "Create reservation"
+      },
+      "description": "Gast wählen oder neu anlegen, Zeitraum und Personenzahl angeben, ein freies Zimmer wählen und die Reservierung mit Status Angefragt speichern.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "gaeste",
+          "op": "create",
+          "when": "optional",
+          "fields": {
+            "gast_firstname": "user",
+            "gast_lastname": "user",
+            "email": "user",
+            "telefon": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "reservierungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "gast": "picked",
+            "zimmer": "picked",
+            "anreise": "user",
+            "abreise": "user",
+            "anzahl_erwachsene": "user",
+            "anzahl_kinder": "user",
+            "zusatzleistungen": "user",
+            "zahlungsart": "user",
+            "anmerkungen": "user",
+            "status": "fixed:angefragt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `reservierung-anlegen` — Reservierung anlegen\nGast wählen oder neu anlegen, Zeitraum und Personenzahl angeben, ein freies Zimmer wählen und die Reservierung mit Status Angefragt speichern.\n\n## Your hook — import it, never rebuild what it owns\n`import { useReservierungAnlegenFlow } from '@/lib/journey/flows/ReservierungAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: gast, zimmer), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Bestehenden Gast wählen oder neuen Gast erfassen\n2. Anreise, Abreise und Personenzahl eingeben\n3. Freies Zimmer für den Zeitraum wählen\n4. Zusatzleistungen und Zahlungsart angeben\n5. Reservierung speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `gaeste` (only when the flow needs it):\n    - `gast_firstname`: the user enters it (bind it through the layer: form.field/…)\n    - `gast_lastname`: the user enters it (bind it through the layer: form.field/…)\n    - `email`: the user enters it (bind it through the layer: form.field/…)\n    - `telefon`: the user enters it (bind it through the layer: form.field/…)\n- creates `reservierungen`:\n    - `gast`: from the record the user picks in this flow\n    - `zimmer`: from the record the user picks in this flow\n    - `anreise`: the user enters it (bind it through the layer: form.field/…)\n    - `abreise`: the user enters it (bind it through the layer: form.field/…)\n    - `anzahl_erwachsene`: the user enters it (bind it through the layer: form.field/…)\n    - `anzahl_kinder`: the user enters it (bind it through the layer: form.field/…)\n    - `zusatzleistungen`: the user enters it (bind it through the layer: form.field/…)\n    - `zahlungsart`: the user enters it (bind it through the layer: form.field/…)\n    - `anmerkungen`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `angefragt` — set it in the plan step's values, never ask\n\n## Reads\n- `gaeste` columns gast_firstname, gast_lastname, email\n- `zimmer` columns zimmernummer, kategorie, max_personen, preis_nacht\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- no_overlap (from=`reservierungen.anreise`, to=`reservierungen.abreise`, resource=`reservierungen.zimmer`, status=`reservierungen.status`, free=`storniert,ausgecheckt`) — message: „Das Zimmer ist im gewählten Zeitraum bereits belegt.“\n- stock_sufficient (stock=`zimmer.max_personen`, quantity=`reservierungen.anzahl_erwachsene`) — message: „Das Zimmer hat nicht genug Plätze für die angegebene Personenzahl.“\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Als Anfrage speichern“ sets status=angefragt; „Speichern und bestätigen“ sets status=bestaetigt\n- shows: `reservierungen.gast`, `reservierungen.zimmer`, `reservierungen.anreise`, `reservierungen.abreise`\n- next flows to offer: `gast-einchecken`\n\n## Never write these — another flow or a tool owns them\n"
+    },
+    {
+      "slug": "gast-einchecken",
+      "label": {
+        "de": "Gast einchecken",
+        "en": "Check in guest"
+      },
+      "description": "Eine bestätigte oder angefragte Reservierung wählen und auf Eingecheckt setzen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "reservierungen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:eingecheckt",
+            "zahlungsart": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `gast-einchecken` — Gast einchecken\nEine bestätigte oder angefragte Reservierung wählen und auf Eingecheckt setzen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useGastEincheckenFlow } from '@/lib/journey/flows/GastEinchecken';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `reservierungen`: `{...flow.picks.reservierungen.select} {...flow.pick('reservierungen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Reservierung mit Anreise heute wählen\n2. Daten prüfen und Zahlungsart ergänzen\n3. Einchecken bestätigen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `reservierungen`:\n    - `status`: fixed value `eingecheckt` — set it in the plan step's values, never ask\n    - `zahlungsart`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `reservierungen` columns gast, zimmer, anreise, abreise, status\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Check-in zurücknehmen“ sets status=bestaetigt\n- shows: `reservierungen.gast`, `reservierungen.zimmer`, `reservierungen.status`\n- next flows to offer: `gast-auschecken-oder-stornieren`\n\n## Never write these — another flow or a tool owns them\n- `gaeste.gast_firstname` (owner: intent `reservierung-anlegen`)\n- `gaeste.gast_lastname` (owner: intent `reservierung-anlegen`)\n- `gaeste.email` (owner: intent `reservierung-anlegen`)\n- `gaeste.telefon` (owner: intent `reservierung-anlegen`)\n- `reservierungen.gast` (owner: intent `reservierung-anlegen`)\n- `reservierungen.zimmer` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anreise` (owner: intent `reservierung-anlegen`)\n- `reservierungen.abreise` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anzahl_erwachsene` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anzahl_kinder` (owner: intent `reservierung-anlegen`)\n- `reservierungen.zusatzleistungen` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anmerkungen` (owner: intent `reservierung-anlegen`)\n"
+    },
+    {
+      "slug": "gast-auschecken-oder-stornieren",
+      "label": {
+        "de": "Auschecken oder stornieren",
+        "en": "Check out or cancel"
+      },
+      "description": "Eine Reservierung wählen und entweder auf Ausgecheckt oder auf Storniert setzen, womit das Zimmer wieder frei wird.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "reservierungen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "user",
+            "anmerkungen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `gast-auschecken-oder-stornieren` — Auschecken oder stornieren\nEine Reservierung wählen und entweder auf Ausgecheckt oder auf Storniert setzen, womit das Zimmer wieder frei wird.\n\n## Your hook — import it, never rebuild what it owns\n`import { useGastAuscheckenOderStornierenFlow } from '@/lib/journey/flows/GastAuscheckenOderStornieren';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `reservierungen`: `{...flow.picks.reservierungen.select} {...flow.pick('reservierungen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Reservierung wählen\n2. Auschecken oder Stornieren wählen\n3. Optional Anmerkung ergänzen und bestätigen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `reservierungen`:\n    - `status`: the user enters it (bind it through the layer: form.field/…)\n    - `anmerkungen`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `reservierungen` columns gast, zimmer, anreise, abreise, status\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Auschecken“ sets status=ausgecheckt; „Stornieren“ sets status=storniert\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Zurück auf eingecheckt“ sets status=eingecheckt\n- shows: `reservierungen.status`\n- next flows to offer: `reservierung-anlegen`\n\n## Never write these — another flow or a tool owns them\n- `gaeste.gast_firstname` (owner: intent `reservierung-anlegen`)\n- `gaeste.gast_lastname` (owner: intent `reservierung-anlegen`)\n- `gaeste.email` (owner: intent `reservierung-anlegen`)\n- `gaeste.telefon` (owner: intent `reservierung-anlegen`)\n- `reservierungen.gast` (owner: intent `reservierung-anlegen`)\n- `reservierungen.zimmer` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anreise` (owner: intent `reservierung-anlegen`)\n- `reservierungen.abreise` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anzahl_erwachsene` (owner: intent `reservierung-anlegen`)\n- `reservierungen.anzahl_kinder` (owner: intent `reservierung-anlegen`)\n- `reservierungen.zusatzleistungen` (owner: intent `reservierung-anlegen`)\n- `reservierungen.zahlungsart` (owner: intent `reservierung-anlegen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [
+    {
+      "id": "abgereiste-auschecken",
+      "purpose": "Täglich werden eingecheckte Reservierungen, deren Abreisedatum vorbei ist, auf Ausgecheckt gesetzt, damit Zimmer wieder frei werden und die Übersicht stimmt."
+    },
+    {
+      "id": "unbestaetigte-stornieren",
+      "purpose": "Täglich werden Anfragen, deren Anreisedatum bereits vorbei ist und die nie bestätigt wurden, auf Storniert gesetzt, damit sie kein Zimmer blockieren."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Gäste- und Zimmerlisten durchsuchen und exportieren",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Gäste und Zimmer anlegen und bearbeiten",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Reservierungen nach Status zählen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "gaeste": {
+      "gast_firstname": "intent:reservierung-anlegen",
+      "gast_lastname": "intent:reservierung-anlegen",
+      "email": "intent:reservierung-anlegen",
+      "telefon": "intent:reservierung-anlegen"
+    },
+    "reservierungen": {
+      "gast": "intent:reservierung-anlegen",
+      "zimmer": "intent:reservierung-anlegen",
+      "anreise": "intent:reservierung-anlegen",
+      "abreise": "intent:reservierung-anlegen",
+      "anzahl_erwachsene": "intent:reservierung-anlegen",
+      "anzahl_kinder": "intent:reservierung-anlegen",
+      "zusatzleistungen": "intent:reservierung-anlegen",
+      "zahlungsart": "intent:gast-einchecken",
+      "anmerkungen": "intent:gast-auschecken-oder-stornieren",
+      "status": "tool:unbestaetigte-stornieren"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Heutige Anreisen",
+      "Heutige Abreisen",
+      "Offene Anfragen",
+      "Aktuell eingecheckte Gäste",
+      "Freie Zimmer im gewählten Zeitraum"
+    ],
+    "hints": [
+      "Reservierungen nach Status gruppieren",
+      "Anreise und Abreise als Datum hervorheben"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

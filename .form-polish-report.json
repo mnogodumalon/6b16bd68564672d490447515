@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "Gäste": {
+      "placeholders_set": 9,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Gäste sind reine Stammdaten ohne numerische Felder, daher gibt es keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Zimmer": {
+      "placeholders_set": 5,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Zimmer ist reiner Stammdatensatz ohne Datumspaar oder applookup, daher keine Formeln; Etage darf negativ sein (Untergeschoss)."
+    },
+    "Reservierungen": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "anreise",
+        "abreise",
+        "anzahl_erwachsene",
+        "status"
+      ],
+      "computed_keys": [
+        "_reservierung_dauer_naechte",
+        "_reservierung_gesamtpreis"
+      ],
+      "reason": "Die Aufenthaltsdauer wird aus dem Datumspaar berechnet und mit dem Preis pro Nacht des Zimmers zum Gesamtpreis multipliziert, da kein echtes Dauer- oder Summenfeld existiert, nur virtuelle Felder."
+    }
+  }
+}
