@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconCalendarPlus, IconLogin, IconLogout } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,9 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/reservierung-anlegen', label: { de: 'Reservierung anlegen', en: 'Create reservation' }, icon: IconCalendarPlus, description: 'Gast wählen oder neu anlegen, Zeitraum und Personenzahl angeben, ein freies Zimmer wählen und als Anfrage speichern.' },
+  { path: '/intents/gast-einchecken', label: { de: 'Gast einchecken', en: 'Check in guest' }, icon: IconLogin, description: 'Eine bestätigte oder angefragte Reservierung wählen und auf Eingecheckt setzen.' },
+  { path: '/intents/gast-auschecken-oder-stornieren', label: { de: 'Auschecken oder stornieren', en: 'Check out or cancel' }, icon: IconLogout, description: 'Eine Reservierung auschecken oder stornieren, damit das Zimmer wieder frei wird.' },
   // </custom:intents>
 ];
 
@@ -52,7 +56,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with

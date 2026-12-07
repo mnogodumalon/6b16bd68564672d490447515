@@ -23,6 +23,10 @@ const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
+const IntentReservierungAnlegenPage = lazy(() => import('@/pages/intents/ReservierungAnlegenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentGastEincheckenPage = lazy(() => import('@/pages/intents/GastEincheckenPage'));
+const IntentGastAuscheckenOderStornierenPage = lazy(() => import('@/pages/intents/GastAuscheckenOderStornierenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +122,9 @@ export default function App() {
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/reservierung-anlegen" element={<Suspense fallback={<DashboardSkeleton />}><IntentReservierungAnlegenPage /></Suspense>} />
+                <Route path="intents/gast-einchecken" element={<Suspense fallback={<DashboardSkeleton />}><IntentGastEincheckenPage /></Suspense>} />
+                <Route path="intents/gast-auschecken-oder-stornieren" element={<Suspense fallback={<DashboardSkeleton />}><IntentGastAuscheckenOderStornierenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
